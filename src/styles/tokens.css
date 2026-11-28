@@ -1,0 +1,246 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-canvas: #F5F5F7;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #FAFAFC;
+  --color-surface-hover: #F0F0F4;
+  --color-surface-elevated: #FFFFFF;
+  --color-track: #EBEBF0;
+  --color-ink: #1D1D1F;
+  --color-ink-body: #515154;
+  --color-ink-secondary: #6E6E73;
+  --color-ink-tertiary: #86868B;
+  --color-border-subtle: rgba(0, 0, 0, 0.06);
+  --color-border-hairline: rgba(0, 0, 0, 0.08);
+  --color-border-strong: rgba(0, 0, 0, 0.16);
+
+  /* Semantic BI Palette (invariant across all pages & charts) */
+  --color-konsul: #0071E3;
+  --color-konsul-text: #005BB5;
+  --color-konsul-solid: #0071E3;
+  --color-konsul-soft: rgba(0, 113, 227, 0.10);
+  --color-survey: #0E8A8D;
+  --color-survey-text: #0B6D70;
+  --color-survey-soft: rgba(14, 138, 141, 0.10);
+  --color-deal: #1A7F5A;
+  --color-deal-text: #15684A;
+  --color-deal-soft: rgba(26, 127, 90, 0.10);
+  --color-omzet: #1D1D1F;
+  --color-warning: #B4690E;
+  --color-warning-text: #8C4E07;
+  --color-warning-soft: rgba(180, 105, 14, 0.11);
+  --color-negative: #C93B3B;
+  --color-negative-text: #A92B2B;
+  --color-negative-soft: rgba(201, 59, 59, 0.10);
+  --color-incomplete: #8E8E93;
+  --color-incomplete-soft: rgba(142, 142, 147, 0.12);
+
+  /* Easing curves from Apple / Emil design engineering */
+  --ease-ui-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-ui-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
+:root {
+  color-scheme: light;
+  --z-base: 0;
+  --z-sticky: 10;
+  --z-floating: 20;
+  --z-dropdown: 30;
+  --z-tooltip: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+
+  font-family: var(--font-sans);
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --color-canvas: #0E0E11;
+  --color-surface: #18181B;
+  --color-surface-muted: #202024;
+  --color-surface-hover: #2A2A30;
+  --color-surface-elevated: #222227;
+  --color-track: #27272D;
+  --color-ink: #F5F5F7;
+  --color-ink-body: #D4D4D8;
+  --color-ink-secondary: #A1A1AA;
+  --color-ink-tertiary: #8E8E93;
+  --color-border-subtle: rgba(255, 255, 255, 0.06);
+  --color-border-hairline: rgba(255, 255, 255, 0.09);
+  --color-border-strong: rgba(255, 255, 255, 0.18);
+
+  --color-konsul: #3B9EFF;
+  --color-konsul-text: #6CB6FF;
+  --color-konsul-solid: #0071E3;
+  --color-konsul-soft: rgba(59, 158, 255, 0.16);
+  --color-survey: #22C1C3;
+  --color-survey-text: #56E0E2;
+  --color-survey-soft: rgba(34, 193, 195, 0.16);
+  --color-deal: #32D583;
+  --color-deal-text: #6CE9A6;
+  --color-deal-soft: rgba(50, 213, 131, 0.16);
+  --color-omzet: #E4E4E9;
+  --color-warning: #F5A623;
+  --color-warning-text: #FBBF49;
+  --color-warning-soft: rgba(245, 166, 35, 0.16);
+  --color-negative: #FF6B6B;
+  --color-negative-text: #FF8A8A;
+  --color-negative-soft: rgba(255, 107, 107, 0.16);
+  --color-incomplete: #9A9AA1;
+  --color-incomplete-soft: rgba(154, 154, 161, 0.18);
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    line-height: 1.5;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Accessible visible focus rings, preserving native keyboard interaction */
+  :focus-visible {
+    outline: 2px solid var(--color-konsul);
+    outline-offset: 2px;
+  }
+}
+
+/* Tabular numbers utility for zero layout-shift counters & data tables */
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Tactile press feedback on interactive controls */
+.pressable {
+  transition: transform 140ms var(--ease-ui-out), background-color 140ms var(--ease-ui-out), border-color 140ms var(--ease-ui-out);
+}
+.pressable:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Translucent floating header chrome (Apple HIG material) */
+.apple-chrome {
+  background-color: rgba(245, 245, 247, 0.84);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+}
+
+:root.dark .apple-chrome {
+  background-color: rgba(14, 14, 17, 0.84);
+}
+
+/* Origin-aware Radix popover & menu animation */
+.radix-popover-surface {
+  transform-origin: var(--radix-popover-content-transform-origin, top left);
+  animation: surface-enter 120ms var(--ease-ui-out);
+}
+
+.radix-select-surface {
+  transform-origin: var(--radix-select-content-transform-origin, top left);
+  animation: surface-enter 120ms var(--ease-ui-out);
+}
+
+.radix-dialog-surface {
+  transform-origin: center center;
+  animation: dialog-enter 200ms var(--ease-ui-out);
+}
+
+@keyframes surface-enter {
+  from {
+    opacity: 0.5;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes dialog-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Z-index layer utilities */
+.z-layer-base {
+  z-index: var(--z-base);
+}
+.z-layer-sticky {
+  z-index: var(--z-sticky);
+}
+.z-layer-floating {
+  z-index: var(--z-floating);
+}
+.z-layer-dropdown {
+  z-index: var(--z-dropdown);
+}
+.z-layer-tooltip {
+  z-index: var(--z-tooltip);
+}
+.z-layer-modal {
+  z-index: var(--z-modal);
+}
+.z-layer-toast {
+  z-index: var(--z-toast);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .apple-chrome {
+    background-color: #F5F5F7;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  :root.dark .apple-chrome {
+    background-color: #0E0E11;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pressable,
+  .radix-popover-surface,
+  .radix-select-surface,
+  .radix-dialog-surface {
+    animation: none !important;
+    transition: opacity 150ms ease !important;
+    transform: none !important;
+  }
+}

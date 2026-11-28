@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  Compass,
   Home,
   Layers,
   LayoutDashboard,
@@ -42,6 +43,13 @@ const NAV_ITEMS: NavItem[] = [
     shortDesc: 'Provinsi, Kota & Kecamatan',
     group: 'Analisis Mendalam',
     icon: MapPin,
+  },
+  {
+    id: 'jabar_focus',
+    label: 'Fokus 5 Area Jabar',
+    shortDesc: 'Sukabumi, Purwakarta, Subang, Indramayu, Cirebon',
+    group: 'Analisis Mendalam',
+    icon: Compass,
   },
   {
     id: 'accounts',

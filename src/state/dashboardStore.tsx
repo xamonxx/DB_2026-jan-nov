@@ -15,6 +15,7 @@ import type { PeriodBasis, WorkbookDataset } from '@/data/schemas';
 export type NavRoute =
   | 'overview'
   | 'regional'
+  | 'jabar_focus'
   | 'accounts'
   | 'categories'
   | 'fullhome'

@@ -279,4 +279,89 @@ test.describe('Putra BI Dashboard 2026 — End-to-End Verification', () => {
     expect(pageErrors).toEqual([]);
     expect(failedResponses).toEqual([]);
   });
+
+  test('verifies Fokus 5 Area Jabar analytics, multi-filters, insights, dark mode, and mobile layout', async ({
+    page,
+  }) => {
+    const consoleErrors: string[] = [];
+    const pageErrors: string[] = [];
+    const failedResponses: string[] = [];
+
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') consoleErrors.push(msg.text());
+    });
+    page.on('pageerror', (err) => {
+      pageErrors.push(err.message);
+    });
+    page.on('response', (res) => {
+      if (res.status() >= 400) failedResponses.push(`${res.status()} ${res.url()}`);
+    });
+
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+
+    await page.getByRole('button', { name: 'Fokus 5 Area Jabar' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Fokus 5 Area Jabar' })).toBeVisible();
+    await expect(page.getByText('257', { exact: true }).first()).toBeVisible();
+    await expect(page.getByText('31', { exact: true }).first()).toBeVisible();
+    await expect(page.getByText('15', { exact: true }).first()).toBeVisible();
+    await expect(page.getByText('Rp638,4 jt', { exact: true }).first()).toBeVisible();
+    await expect(page.getByText(/Purwakarta memimpin leads/i)).toBeVisible();
+
+    // Toggle 7 Kota/Kab view and verify Sukabumi/Cirebon split
+    await page.getByRole('tab', { name: '7 Kota/Kab (Terpisah)' }).click();
+    await expect(page.getByText('Kab. Sukabumi').first()).toBeVisible();
+    await expect(page.getByText('Kota Cirebon').first()).toBeVisible();
+    await page.getByRole('tab', { name: '5 Area (Gabungan)' }).click();
+
+    // Quick area pill filter to Purwakarta
+    await page.getByRole('button', { name: 'Purwakarta', exact: true }).click();
+    await expect(page.getByText('75', { exact: true }).first()).toBeVisible();
+    await expect(page.getByText('7', { exact: true }).first()).toBeVisible();
+    await page.getByRole('button', { name: 'Reset Filter Lokal' }).click();
+    await expect(page.getByText('257', { exact: true }).first()).toBeVisible();
+
+    // Switch category/item tab and account matrix tab
+    await page.getByRole('tab', { name: /Item Fullhome/ }).click();
+    await expect(page.getByText(/walking closet/i).first()).toBeVisible();
+    await page.getByRole('tab', { name: 'Matriks × Wilayah' }).click();
+    await expect(page.locator('canvas').nth(2)).toBeVisible();
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(250);
+    await page.screenshot({ path: 'tests/e2e/screenshots/jabar-focus-1440.png', fullPage: true });
+
+    // Free-text item search + detail modal
+    await page.getByRole('searchbox', { name: 'Cari di Fokus 5 Area Jabar' }).fill('walking closet');
+    await expect(page.getByText('NISCALA FURNITURE').first()).toBeVisible();
+    await page.getByText('NISCALA FURNITURE').last().click();
+    await expect(page.getByRole('dialog')).toContainText('Rincian Lead:');
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: 'Reset Filter Lokal' }).click();
+
+    // Global region conflict notice + 1-click reset
+    await page
+      .getByRole('group', { name: 'Filter wilayah berjenjang' })
+      .getByRole('button', { name: 'Filter Kota/Kab' })
+      .click();
+    await page.getByRole('button', { name: 'Kota Bandung', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Reset Filter Wilayah Global' })).toBeVisible();
+    await page.getByRole('button', { name: 'Reset Filter Wilayah Global' }).click();
+    await expect(page.getByText('257', { exact: true }).first()).toBeVisible();
+
+    // Dark Mode + Mobile 390px overflow verification
+    await page.getByRole('switch', { name: 'Aktifkan Mode Gelap' }).click();
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(250);
+    await page.screenshot({ path: 'tests/e2e/screenshots/jabar-focus-dark-1440.png', fullPage: true });
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    const mobileOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 1,
+    );
+    expect(mobileOverflow, 'Horizontal overflow on Fokus 5 Area Jabar at 390px').toBe(false);
+
+    expect(consoleErrors).toEqual([]);
+    expect(pageErrors).toEqual([]);
+    expect(failedResponses).toEqual([]);
+  });
 });

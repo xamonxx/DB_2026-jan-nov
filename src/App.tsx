@@ -12,6 +12,9 @@ const OverviewPage = lazy(() =>
 const RegionalPage = lazy(() =>
   import('@/pages/RegionalPage').then((m) => ({ default: m.RegionalPage })),
 );
+const TargetRegionsPage = lazy(() =>
+  import('@/pages/TargetRegionsPage').then((m) => ({ default: m.TargetRegionsPage })),
+);
 const AccountsPage = lazy(() =>
   import('@/pages/AccountsPage').then((m) => ({ default: m.AccountsPage })),
 );
@@ -80,6 +83,7 @@ function ActivePageView() {
       <Suspense fallback={fallback}>
         {route === 'overview' && <OverviewPage />}
         {route === 'regional' && <RegionalPage />}
+        {route === 'jabar_focus' && <TargetRegionsPage />}
         {route === 'accounts' && <AccountsPage />}
         {route === 'categories' && <CategoryPage />}
         {route === 'fullhome' && <FullhomePage />}

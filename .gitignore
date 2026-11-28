@@ -1,6 +1,9 @@
 # Dependencies
 node_modules/
 
+# Vercel local state
+.vercel/
+
 # Build outputs
 dist/
 *.tsbuildinfo
